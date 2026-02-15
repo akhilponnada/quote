@@ -1,8 +1,44 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8f9fa;
+  --foreground: #1c1917;
+
+  /* Sage Green - Primary */
+  --sage-50: #f4f7f4;
+  --sage-100: #e4ebe4;
+  --sage-200: #c9d7c9;
+  --sage-300: #a3bda3;
+  --sage-400: #8b9a7d;
+  --sage-500: #6b7f5f;
+  --sage-600: #556649;
+  --sage-700: #44513b;
+  --sage-800: #384332;
+  --sage-900: #2f382a;
+
+  /* Warm Tan - Secondary */
+  --tan-50: #faf8f5;
+  --tan-100: #f3efe7;
+  --tan-200: #e6ddd0;
+  --tan-300: #d4c4ae;
+  --tan-400: #c4a77d;
+  --tan-500: #b08d5e;
+  --tan-600: #9a7650;
+  --tan-700: #7f5f42;
+  --tan-800: #6a4f3a;
+  --tan-900: #5a4333;
+
+  /* Coral - Accent/Alert */
+  --coral-50: #fef5f3;
+  --coral-100: #fde8e3;
+  --coral-200: #fcd4cb;
+  --coral-300: #f8b4a6;
+  --coral-400: #f28872;
+  --coral-500: #e86347;
+  --coral-600: #d44a2e;
+  --coral-700: #b13b23;
+  --coral-800: #923321;
+  --coral-900: #792f21;
 }
 
 @theme inline {
@@ -10,17 +46,91 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Sage colors */
+  --color-sage-50: var(--sage-50);
+  --color-sage-100: var(--sage-100);
+  --color-sage-200: var(--sage-200);
+  --color-sage-300: var(--sage-300);
+  --color-sage-400: var(--sage-400);
+  --color-sage-500: var(--sage-500);
+  --color-sage-600: var(--sage-600);
+  --color-sage-700: var(--sage-700);
+  --color-sage-800: var(--sage-800);
+  --color-sage-900: var(--sage-900);
+
+  /* Tan colors */
+  --color-tan-50: var(--tan-50);
+  --color-tan-100: var(--tan-100);
+  --color-tan-200: var(--tan-200);
+  --color-tan-300: var(--tan-300);
+  --color-tan-400: var(--tan-400);
+  --color-tan-500: var(--tan-500);
+  --color-tan-600: var(--tan-600);
+  --color-tan-700: var(--tan-700);
+  --color-tan-800: var(--tan-800);
+  --color-tan-900: var(--tan-900);
+
+  /* Coral colors */
+  --color-coral-50: var(--coral-50);
+  --color-coral-100: var(--coral-100);
+  --color-coral-200: var(--coral-200);
+  --color-coral-300: var(--coral-300);
+  --color-coral-400: var(--coral-400);
+  --color-coral-500: var(--coral-500);
+  --color-coral-600: var(--coral-600);
+  --color-coral-700: var(--coral-700);
+  --color-coral-800: var(--coral-800);
+  --color-coral-900: var(--coral-900);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* Animation classes */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
 }
